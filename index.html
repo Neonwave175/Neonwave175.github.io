@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script>
+          (() => {
+            const nav = performance.getEntriesByType("navigation")[0];
+            if (nav && nav.type === "reload") sessionStorage.removeItem("animDone");
+
+            if (!sessionStorage.getItem("animDone")) {
+              window.location.replace("anim.html");
+            }
+          })();
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Sarpanch:wght@40&family=Nunito:ital,wght@0,200..1000;1,200..1000" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <meta charset="utf-8">
+        <title>Neonwave175 Portfilio</title>
+    </head>
+    <body>
+        <div class="zstack">
+          <div class="bg"></div>
+          <div class="vstack", style="--vstack-gap: 1px;">
+              <h1 class="gradient-text">Neonwave175</h1>
+              <h3>Building highly optimised software that aims to sqeeze out every drop of performance</h3>
+          </div>
+        </div>
+        <h1 class="textPro">What I Have Been Working On</h1>
+        <div class="hstack">
+            <div class="vstack">
+                <div class="zstack">
+                    <div class="bg2"></div>
+                    <div class="vstack">
+                        <h2>Luna Package Manager (LunaPM)</h2>
+                        <p>Hyper fast rolling relese package manager designed for MacOS.<br>
+                            It is designed to be as quirky as possible<br>
+                            It clones the repo, compilies and gives it to ensure there is no lag between commit and install</p>
+                    </div>
+                </div>
+                <div class="zstack">
+                    <div class="bg2"></div>
+                    <div class="vstack">
+                        <h2>TitaniumFoil</h2>
+                        <p>A rewrite of XFOIL a tool used to design aerofoils for aircraft<br>
+                            It is rewritten in rust and optimised for Apple silicon with metal accelerating.<br>
+                            This allows it to run high quality aerofoil simulations on the GPU so you can find the best shape for a speed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="vstack">
+                <div class="zstack">
+                    <div class="bg2"></div>
+                    <div class="vstack">
+                        <h2>TellCode</h2>
+                        <p>Please note, I only contributed to TellC and a little bit of TellPkg, I got speed into it but the language is not mine<br>
+                            TellC uses LLVM to provide JIT and AOT compilation, it privides beginers a fast and extensible language to use<br>
+                            It is designed to vectorise maths as much as possible on Arm devices giving it insane speed</p>
+                    </div>
+                </div>
+                <div class="zstack">
+                    <div class="bg2"></div>
+                    <div class="vstack">
+                        <h2>Lithium4Mac-ARM</h2>
+                        <p>This repo aims to increase Lithium's speed on Arm based Macs(not tested yet on Linux Arm)
+                            It tries to use NEON SIMD to speed up collision maths and other maths that need speed
+                            It is a crusial part in my quest to 14k FPS in minecraft which I achieved</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>

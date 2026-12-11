@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booting</title>
+  <style>
+    html, body {
+      margin: 0;
+      background: #000;
+    }
+    body {
+      padding: 16px;
+      box-sizing: border-box;
+      color: #ccc;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .line { white-space: pre-wrap; }
+    .ok, .fail, .warn { font-weight: bold; }
+    .ok   { color: #4ade80; }
+    .fail { color: #f87171; }
+    .warn { color: #facc15; }
+    .welcome { color: #fff; font-weight: bold; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div id="log"></div>
+
+  <script>
+    const lines = [
+      ["welcome", "Welcome to Neonwave175 GNU/Linux 14 (Forky)!!"],
+      ["welcome", "Enjoy CachyOS kernel on Debian!!"], // CosmOS
+      ["welcome", "LunaPM + APT == 'Chaos'"], // Luna
+      ["ok",   "Created slice Slice /system/getty."],
+      ["ok",   "Created slice Slice /system/modprobe."],
+      ["ok",   "Created slice User and Session Slice."],
+      ["ok",   "Started Dispatch Password Requests to Console Directory Watch."],
+      ["ok",   "Reached target Local Encrypted Volumes."],
+      ["ok",   "Reached target Path Units."],
+      ["ok",   "Reached target Remote File Systems."],
+      ["ok",   "Reached target Slice Units."],
+      ["ok",   "Reached target Swaps."],
+      ["ok",   "Listening on Syslog Socket."],
+      ["ok",   "Listening on Journal Socket (/dev/log)."],
+      ["ok",   "Listening on Journal Socket."],
+      ["ok",   "Listening on udev Control Socket."],
+      ["ok",   "Listening on udev Kernel Socket."],
+      ["info", "Mounting Huge Pages File System..."],
+      ["info", "Mounting POSIX Message Queue File System..."],
+      ["info", "Mounting Kernel Debug File System..."],
+      ["info", "Mounting Kernel Trace File System..."],
+      ["info", "Starting Journal Service..."],
+      ["info", "Starting Load Kernel Modules..."],
+      ["info", "Starting Load Kernel Modules written in Tell..."], // TellC
+      ["info", "Starting Remount Root and Kernel File Systems..."],
+      ["info", "Starting Coldplug All udev Devices..."],
+      ["info", "I believe I can fly"], // WaterCooled V12
+      ["info", "I believe I can fly (faster now)"], // TitaniumFoil
+      ["info", "I believe I see the sky"], // neonwave-videoTx
+      ["ok",   "Mounted Huge Pages File System."],
+      ["ok",   "Mounted POSIX Message Queue File System."],
+      ["ok",   "Mounted Kernel Debug File System."],
+      ["ok",   "Mounted Kernel Trace File System."],
+      ["ok",   "Finished Load Kernel Modules."],
+      ["ok",   "Finished Load Kernel Module written in Tell..."], // Tellc
+      ["ok",   "Finished Load Homemade Tesla..."], // CarFramework
+      ["ok",   "Finished Remount Root and Kernel File Systems."],
+      ["info", "Starting Apply Kernel Variables..."],
+      ["ok",   "Started Journal Service."],
+      ["ok",   "Finished Coldplug All udev Devices."],
+      ["ok",   "Finished Apply Kernel Variables."],
+      ["info", "Starting Rule-based Manager for Device Events and Files..."],
+      ["info", "Starting Mac Catalyst..."], // Mac Supiriority
+      ["ok",   "Started Rule-based Manager for Device Events and Files."],
+      ["info", "Mounting /boot/efi..."],
+      ["ok",   "Mounted /boot/efi."],
+      ["ok",   "Verrified shasums"], // Rick-Cryptography
+      ["ok",   "Reached target Local File Systems."],
+      ["info", "Starting Create System Files and Directories..."],
+      ["ok",   "Finished Create System Files and Directories."],
+      ["info", "Starting Network Time Synchronization..."],
+      ["info", "Starting Record System Boot/Shutdown in UTMP..."],
+      ["ok",   "Finished Record System Boot/Shutdown in UTMP."],
+      ["ok",   "Started Network Time Synchronization."],
+      ["ok",   "Reached target System Time Set."],
+      ["ok",   "Wait, I am in a democracy"], // Random-Voting-System
+      ["ok",   "Help, camera failed to start"], // Navigator and vision-asistant
+      ["ok",   "Reached target System Initialization."],
+      ["ok",   "Started Daily Cleanup of Temporary Directories."],
+      ["ok",   "Reached target Timer Units."],
+      ["ok",   "Listening on D-Bus System Message Bus Socket."],
+      ["ok",   "Reached target Socket Units."],
+      ["ok",   "Reached target Basic System."],
+      ["ok",   "CPU Temp OK, no fire"], // Fire Atlas
+      ["info", "Starting D-Bus System Message Bus..."],
+      ["info", "Starting Network Manager..."],
+      ["info", "Starting User Login Management..."],
+      ["ok",   "Started D-Bus System Message Bus."],
+      ["ok",   "Started User Login Management."],
+      ["ok",   "Started Network Manager."],
+      ["ok",   "Reached target Network."],
+      ["info", "Starting Permit User Sessions..."],
+      ["ok",   "Finished Permit User Sessions."],
+      ["ok",   "Started Getty on tty1."],
+      ["ok",   "Started Diplay Manager"],
+      ["info", "Starting Rasgulla Advanced Game Engine..."], // Rasgulla Advanced Game Engine
+      ["ok",   "Reached target Multi-User System."],
+      ["ok",   "Reached target Graphical Interface."],
+      ["fail", "Playing Lying Is The Most Fun .... by Panic! At The Disco"],
+      ["warn", "Why do you want to play this? Play this instead"],
+      ["ok",   "Playing I Write Sins Not Tragedies by Panic! At The Disco"],
+      ["ok",   "Started RAGE(Rasgulla Advanced Game Engine)"],
+      ["ok",   "I Love This"],
+      ["ok",   "66482915746454386520552593887473853789577958591960336456566856381525970152504"], // Neonwave175 X _______  Hashed (Sha256) converted to int (normal python int.from_byte())
+    ];
+
+    const tags = { ok: "  OK  ", fail: "FAILED", warn: " WARN " };
+    const log = document.getElementById("log");
+    let finished = false;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      sessionStorage.setItem("animDone", "true");
+      window.location.replace("index.html");
+    }
+
+    function addLine(type, text) {
+      const div = document.createElement("div");
+      div.className = "line";
+      if (type === "info") {
+        div.textContent = text;
+      } else if (type === "welcome") {
+        div.classList.add("welcome");
+        div.textContent = text;
+      } else {
+        div.innerHTML = `[<span class="${type}">${tags[type]}</span>] ${text}`;
+      }
+      log.appendChild(div);
+
+      // drop the oldest lines while content is taller than the window
+      while (document.body.scrollHeight > window.innerHeight && log.firstChild !== div) {
+        log.removeChild(log.firstChild);
+      }
+    }
+
+    let i = 0;
+    function next() {
+      if (i >= lines.length) {
+        log.insertAdjacentHTML("beforeend", '<span class="cursor">█</span>');
+        setTimeout(finish, 800);
+        return;
+      }
+      addLine(...lines[i++]);
+      setTimeout(next, Math.random() < 0.4 ? 800 : 10 + Math.random() * 120);
+    }
+
+    // Skip with any key or click
+    document.addEventListener("keydown", finish);
+    document.addEventListener("click", finish);
+
+    next();
+  </script>
+</body>
+</html>
